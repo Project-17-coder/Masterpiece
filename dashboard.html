@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="OUTLIER. — an independent platform for uncommon creative work.">
+  <title>Admin Dashboard — OUTLIER.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/core.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+</head>
+<body data-root="..">
+<header data-site-header></header>
+<main>
+
+<section class="admin-shell"><aside class="admin-sidebar"><a class="brand" href="../index.html"><span class="brand-mark">O.</span><span>OUTLIER<span class="brand-dot">.</span></span></a><span class="eyebrow">CONTROL ROOM</span><nav class="admin-tabs"><button class="is-active" data-admin-tab="submissions">◎ Submissions</button><button data-admin-tab="vault">▦ Founder's Vault</button><button data-admin-tab="editorial">✳ Journal & Exhibitions</button></nav><div class="admin-sidebar-bottom"><span id="admin-email">Checking account…</span><button id="logout-button" class="text-button">Sign out ↗</button><a href="../index.html" class="text-link">← View public site</a></div></aside>
+<div class="admin-main"><div class="admin-topbar"><div><span class="eyebrow">OUTLIER. / ADMIN</span><h1>Control room<span class="hero-period">.</span></h1></div><span class="admin-live"><i></i> PRIVATE SESSION</span></div><div id="admin-message" class="notice" hidden aria-live="polite"></div>
+<div class="admin-stats"><div><small>TOTAL SUBMISSIONS</small><b id="stat-total">—</b></div><div><small>AWAITING REVIEW</small><b id="stat-pending">—</b></div><div><small>APPROVED</small><b id="stat-approved">—</b></div><div><small>VAULT PIECES</small><b id="stat-vault">—</b></div></div>
+<section data-admin-panel="submissions"><div class="admin-section-heading"><div><span class="eyebrow">INCOMING WORK</span><h2>Submission queue</h2></div><p>Review creator details and private previews. Nothing is public until you approve it.</p></div><div id="submissions-list" class="submission-list"><div class="loading-line">Loading submissions…</div></div></section>
+<section data-admin-panel="vault" hidden><div class="admin-section-heading"><div><span class="eyebrow">FOUNDER'S COLLECTION</span><h2>Manage the vault</h2></div><p>Add or remove work from your separate collection.</p></div><form id="vault-form" class="admin-form"><div class="form-row"><label>Artwork title<input name="title" required maxlength="120"></label><label>Artist credit<input name="artist_display_name" value="OUTLIER. Founder" maxlength="100"></label></div><div class="form-row"><label>Category<input name="category" maxlength="80"></label><label>Image<input type="file" name="image" accept="image/jpeg,image/png,image/webp" required></label></div><label>Description<textarea name="description" rows="3" maxlength="1200"></textarea></label><button type="submit" class="button">Add to vault <span>↗</span></button></form><div id="vault-list" class="vault-list"></div></section>
+<section data-admin-panel="editorial" hidden><div class="admin-section-heading"><div><span class="eyebrow">PUBLISHING DESK</span><h2>Journal & exhibitions</h2></div><p>Create public editorial posts and exhibition listings.</p></div><div class="editorial-admin-grid"><form id="journal-form" class="admin-form"><h3>New journal post</h3><label>Title<input name="title" required maxlength="160"></label><label>Short intro<textarea name="excerpt" rows="2" maxlength="500"></textarea></label><label>Article text<textarea name="body" rows="6" required maxlength="10000"></textarea></label><label>Byline<input name="author" value="OUTLIER. Editors" maxlength="100"></label><label class="consent-check"><input type="checkbox" name="publish" checked><span>Publish immediately</span></label><button type="submit" class="button">Save journal post</button><div id="journal-admin-list" class="simple-list"></div></form><form id="exhibition-form" class="admin-form"><h3>New exhibition</h3><label>Title<input name="title" required maxlength="160"></label><label>Subtitle<input name="subtitle" maxlength="180"></label><label>Theme / label<input name="theme" maxlength="80"></label><label>Description<textarea name="description" rows="5" required maxlength="1200"></textarea></label><div class="form-row"><label>Starts<input type="date" name="starts_at"></label><label>Ends<input type="date" name="ends_at"></label></div><label class="consent-check"><input type="checkbox" name="publish" checked><span>Publish immediately</span></label><button type="submit" class="button">Save exhibition</button><div id="exhibition-admin-list" class="simple-list"></div></form></div></section>
+</div></section>
+
+</main>
+<footer class="site-footer" data-site-footer></footer>
+</body>
+</html>
